@@ -10,14 +10,24 @@ const App = () => {
     getTodo()
   }, [])
 
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState('')
+
   const handleSubmit = (e) =>{
     e.preventDefault()
-    const text = inputRef.current.value
+    const text = inputRef.current.value.trim()
+    if(!text){
+      setError('text not given')
+      return
+    }
+    setError('')
     console.log(text)
     createTodo(text)
   }
 
   const createTodo = async (text) =>{
+    setLoading(true)
+    setError('')
     try{
       const response = await fetch('http://localhost:3000/api/todos/', {
         method: 'POST',
@@ -33,12 +43,16 @@ const App = () => {
       inputRef.current.value = ''
       getTodo()
     } catch(err){
-      console.log(err)
+      setError(err.message)
+    } finally{
+      setLoading(false)
     }
     
   }
 
   const getTodo = async () =>{
+    setLoading(true)
+    setError('')
     try{
       const response = await fetch('http://localhost:3000/api/todos/')
       if(!response.ok){
@@ -46,12 +60,16 @@ const App = () => {
       }
       const result = await response.json()
       setTodos(result.todos || [])
-    }catch(err){
-      console.log(err)
+    } catch(err){
+      setError(err.message)
+    } finally{
+      setLoading(false)
     }
   }
 
   const deleteTodo = async (id) =>{
+    setLoading(true)
+    setError('')
     try{
       const response = await fetch('http://localhost:3000/api/todos/', {
         method: 'DELETE',
@@ -66,7 +84,9 @@ const App = () => {
 
       setTodos((prev) => prev.filter((item) => item.id !== id))
     } catch(err){
-      console.log(err)
+      setError(err.message)
+    } finally{
+      setLoading(false)
     }
   }
 
@@ -109,7 +129,11 @@ const App = () => {
             />
           ))}
         </div>
-      
+        {/* Show loading text only when loading is true */}
+        {loading && <p className='text-center text-slate-500 mt-4'>Loading tasks...</p>}
+
+        {/* Show red error text only when error is not empty */}
+        {error && <p className='text-center text-red-500 mt-4'>{error}</p>}
           
        
 
