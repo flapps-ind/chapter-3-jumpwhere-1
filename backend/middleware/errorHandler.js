@@ -5,7 +5,7 @@ const errorHandler = (err, req, res, next) => {
 
     if(err.name === 'CastError'){
         statusCode = 400
-        message = "Invalid Listing id"
+        message = "Invalid todo id"
     }
 
     if(err.name === 'ValidationError'){
