@@ -3,7 +3,7 @@ const todoModel = require('../models/todoModel')
 const createTodo = async (req, res, next) =>{
     try{
         const { text } = req.body
-        if(!text.trim()) return res.status(400).json({ message: "text must be given" }) 
+        if(!text || !text.trim()) return res.status(400).json({ message: "text must be given" }) 
         const todo = await todoModel.createTodo(text.trim())
         if(!todo) return res.status(500).json({ message: "server error" })
         res.status(201).json({ todo })

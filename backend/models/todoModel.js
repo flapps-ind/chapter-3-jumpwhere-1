@@ -1,11 +1,13 @@
 let todoList = []
 
 const createTodo = (text)=>{
-    return {
+    const newTodo = {
         id: Date.now(),
         text: text,
         isComplete: false
     }
+    todoList.push(newTodo)
+    return newTodo
 }
 
 const getAllTodo = ()=>{
@@ -13,7 +15,9 @@ const getAllTodo = ()=>{
 }
 
 const deleteTodo = (id)=>{
-    return todoList = todoList.filter(todo => todo.id !== id)
+    const deletedTodo = todoList.find(todo => todo.id === id)
+    todoList = todoList.filter(todo => todo.id !== id)
+    return deletedTodo
 }
 
 module.exports = {
